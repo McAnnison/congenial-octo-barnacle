@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Liquid Editorial | Premium Mixologist Booking</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Manrope:wght@300;400;500;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#9fa0a0",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary-fixed-variant": "#474646",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "secondary-container": "#e5e2e1",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-tint": "#994700",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#584235",
+                        "secondary": "#5f5e5e",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#753400",
+                        "primary-fixed-dim": "#ffb68b",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-highest": "#e5e2e1",
+                        "outline-variant": "#e0c0af",
+                        "on-primary-container": "#5c2800",
+                        "primary-fixed": "#ffdbc8",
+                        "tertiary": "#5d5f5f",
+                        "on-background": "#1c1b1b",
+                        "surface-container": "#f0edec",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "primary": "#994700",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary-container": "#ff7a00",
+                        "surface": "#fcf9f8",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed": "#321200",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-container-high": "#ebe7e7",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffb68b",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary-container": "#353737",
+                        "on-surface": "#1c1b1b",
+                        "on-error-container": "#93000a",
+                        "outline": "#8c7263",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#656464"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #ff7a00 0%, #994700 100%);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(224, 192, 175, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ff7a00 0%, #994700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .active-step-line {
+            background: linear-gradient(90deg, #ff7a00 0%, #994700 100%);
+        }
+        .sidebar-blur {
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // Shared Components
+        const Navbar = () => {
+            const navigate = useNavigate();
+            return (
+                <nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl shadow-[0_20px_40px_rgba(153,71,0,0.04)]">
+                    <div class="flex justify-between items-center px-8 py-4 max-w-screen-2xl mx-auto">
+                        <Link to="/" class="text-xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 font-headline">
+                            The Liquid Editorial
+                        </Link>
+                        <div class="hidden md:flex items-center gap-10">
+                            <Link to="/mixologists" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Mixologists</Link>
+                            <Link to="/packages" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Packages</Link>
+                            <Link to="/onboarding" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Join as Talent</Link>
+                            <Link to="/admin" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Admin</Link>
+                        </div>
+                        <button class="btn-primary-gradient text-on-primary px-6 py-2.5 rounded-full font-semibold text-sm hover:scale-[1.02] transition-transform duration-300 active:scale-95" onClick={() => navigate('/booking')}>
+                            Book a Mixologist
+                        </button>
+                    </div>
+                </nav>
+            );
+        };
+
+        const Footer = () => (
+            <footer class="bg-zinc-950 pt-24 pb-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 max-w-screen-2xl mx-auto">
+                    <div class="md:col-span-1">
+                        <div class="text-2xl font-black text-white mb-6">The Liquid Editorial</div>
+                        <p class="text-zinc-500 text-sm font-body light leading-relaxed">
+                            © 2024 The Liquid Editorial. High-end mixology redefined.
+                        </p>
+                    </div>
+                    <div>
+                        <h5 class="text-[0.75rem] tracking-widest uppercase font-bold text-white mb-6">Company</h5>
+                        <ul class="space-y-4">
+                            <li><a class="text-zinc-500 hover:text-orange-400 transition-colors text-sm" href="#">About</a></li>
+                            <li><a class="text-zinc-500 hover:text-orange-400 transition-colors text-sm" href="#">Careers</a></li>
+                            <li><a class="text-zinc-500 hover:text-orange-400 transition-colors text-sm" href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-[0.75rem] tracking-widest uppercase font-bold text-white mb-6">Legal</h5>
+                        <ul class="space-y-4">
+                            <li><a class="text-zinc-500 hover:text-orange-400 transition-colors text-sm" href="#">Terms</a></li>
+                            <li><a class="text-zinc-500 hover:text-orange-400 transition-colors text-sm" href="#">Privacy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-[0.75rem] tracking-widest uppercase font-bold text-white mb-6">Follow Us</h5>
+                        <ul class="space-y-4">
+                            <li><a class="text-zinc-500 hover:text-orange-400 transition-colors text-sm" href="#">Instagram</a></li>
+                            <li><a class="text-zinc-500 hover:text-orange-400 transition-colors text-sm" href="#">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        // Screens
+        const HomePage = () => {
+            const navigate = useNavigate();
+            return (
+                <div class="bg-surface">
+                    <Navbar />
+                    <main class="pt-24">
+                        <section class="relative px-8 py-16 md:py-32 overflow-hidden">
+                            <div class="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                                <div class="lg:col-span-6 z-10">
+                                    <span class="label-md text-[0.75rem] tracking-widest uppercase font-bold text-primary mb-6 block">The Art of the Pour</span>
+                                    <h1 class="text-5xl md:text-7xl font-bold tracking-tighter font-headline leading-[1.1] mb-8">
+                                        Book Professional Mixologists for Your Events
+                                    </h1>
+                                    <p class="text-lg text-on-surface-variant max-w-lg mb-12">
+                                        Elevate your gathering with curated cocktail experiences led by the world's most innovative bar talent.
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-4">
+                                        <Link to="/mixologists" class="btn-primary-gradient text-on-primary px-10 py-5 rounded-xl font-bold text-lg hover:scale-[1.02] transition-transform duration-300 shadow-xl inline-block text-center">Find a Mixologist</Link>
+                                        <Link to="/packages" class="bg-surface-container-lowest glass-card ghost-border px-10 py-5 rounded-xl font-bold text-lg hover:scale-[1.02] transition-transform duration-300 inline-block text-center">
+                                            View Experiences
+                                        </Link>
+                                    </div>
+                                </div>
+                                <div class="lg:col-span-6 relative h-[500px] md:h-[700px]">
+                                    <div class="absolute inset-0 rounded-xl overflow-hidden shadow-2xl">
+                                        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaFXB-YHqzFOWJ04ortoi3VUaY3aImwlOdX2mYcFvru1dNjns2HNC2nSe8pJomjdrh1CQTJNZuD1Nurt9Le9R-pXRKWH6vfhHMGN8VgSgdN57_qCi7grTojHBV3cXZ1X1InzQIlenKuM2YwpLN4H0fqT0nz1dl46ot2Mzk4J_FIz_WBuoFzsoabejIdUFl4NtJSIHNAOCkkaNBA6bhmQXLipsMndOgQy8zYbBvhldkpyKLBDgQb89gZ25xZGfxT0WLdCOE4t5y4Kw"/>
+                                    </div>
+                                    <div class="absolute -bottom-8 -left-8 md:bottom-12 md:-left-12 glass-card p-8 rounded-lg shadow-2xl max-w-sm ghost-border">
+                                        <div class="flex items-center gap-4 mb-4">
+                                            <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-on-primary-fixed">local_bar</span>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-on-surface">Signature Service</h4>
+                                                <p class="text-xs text-on-surface-variant uppercase tracking-wider">Premium Ingredients Included</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                                            "Every event is a unique canvas. We don't just serve drinks; we craft memories through liquid art."
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="bg-surface-container-low py-24 px-8">
+                            <div class="max-w-screen-2xl mx-auto">
+                                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                                    <div>
+                                        <span class="label-md text-[0.75rem] tracking-widest uppercase font-bold text-primary mb-2 block">Curation</span>
+                                        <h2 class="text-3xl md:text-5xl font-bold font-headline tracking-tighter">Featured Mixologists</h2>
+                                    </div>
+                                    <Link to="/mixologists" class="text-primary font-bold hover:underline flex items-center gap-2">
+                                        View All Talent <span class="material-symbols-outlined">arrow_forward</span>
+                                    </Link>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                                    {[
+                                        { name: "Julian Vance", role: "Aromatic Specialist", tags: ["Bitters", "Smoked Spirits"], img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDt3VOO2chjYz5iJEeYzW85c9-bAdycgGbCDCfL9OgXjUDUK5ZCir5vTQkCIup1-B4ytkIOVfK58jpRD-65FLEePnTV_oK4fcrNZg1iopL91-Jv3dMzYFqC6KtXJGpiLblGGO2gW0luEgJxH_Vlm5ZtQ766yQKwd8dhhl9c_0_0Eh-T6Q3P_rJ3MVPByYqyr6-B7RLmT6xAIe5vNl1M4y6TbkGUQ8sToHx4QR-JhO-LBj4_HYpgejXJC3eTd2k8k76LgdpeKCB-Qts", rating: "4.9" },
+                                        { name: "Sasha Chen", role: "Molecular Alchemist", tags: ["Foams", "Tinctures"], img: "https://lh3.googleusercontent.com/aida-public/AB6AXuB0Bqii_-M8wYewpvJ4geXEQ5DFV0WbHbkggR7nu0EbvXZbjBPYnQE8pxrU6Ado-UQKbesulgR_edpQ3RbrzhRBYFC3zK-A1ueImNliwiMqdB9Fi8_3qzgulef7dq28DAe4IQcZFcsm_7gjC3tLPYLtpm-nrJugufO-Zd4cH_m_rgJmoFIps2LtoyHnlJawtCcOUpODIZwU3Yr4gO-C-H8YYYkCwH7MGXtHNBYLsnmKK0AjaV8DSnHOfi2S5aOLP687In8GOpFO3oY", rating: "5.0" },
+                                        { name: "Marco Rossi", role: "Aperitivo Master", tags: ["Vermouth", "Classics"], img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC6mQyD-c3qc7jy7TSLexQFPz2y84DzzRfAiLpqaMkqslFL9eo_di-z6Ak8bbTz3qRcbEdPJXA_SJhRGnwYhXn6MPnciBKrmeERJjrNzgFSfFBOwgn9S6WvUoEZ0ehtY0jkP1F45aRE3vASYvGsA5cOwFLfyy69ZjcmKGAtytXjNv1hyoZruF_lNvstMEa0LZ30FVrmbXPa7cAEELFYlcRlZ3S3PR0gyZJO55ZqlCwophNjQfsO8hpoYYhMwSAf7a21PD8THVpwgxk", rating: "4.8" },
+                                        { name: "Elena Moretti", role: "Botanical Designer", tags: ["Gin Focus", "Floral"], img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDRkf9D1Je67LK39Fh8F3PJO2afcDxTMfEXrS8weMnMWHiXKMYWxt7a0kqZ55mIj2V8r1oEP0Cx1QTX6pn1-T-NjDjPMM-1nQqZCOrTR2rPkXFbxgnKa1Zk8sA65keNFDsz_XV7ZMX5HsjlaPy04Fq3m2SyGtPtuhrMoCYrQ0nacIJIBUyYtxX7bS00UwJS9swQBHKCkR1kybmfvn9h-xf9aMacD1W5jMVjyQOVRul4ElwPhHlmY_RUFqaqB99rdd4pNZUvm6SeOV8", rating: "4.9" }
+                                    ].map((m, i) => (
+                                        <div key={i} class="group bg-surface-container-lowest p-6 rounded-lg hover:scale-[1.02] transition-all duration-300 shadow-[0_20px_40px_rgba(153,71,0,0.02)]">
+                                            <div class="relative h-64 rounded-xl overflow-hidden mb-6">
+                                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src={m.img}/>
+                                                <div class="absolute top-4 right-4 glass-card px-3 py-1 rounded-full text-xs font-bold ghost-border">⭐ {m.rating}</div>
+                                            </div>
+                                            <h3 class="text-xl font-bold mb-1">{m.name}</h3>
+                                            <p class="text-xs text-on-surface-variant tracking-widest uppercase mb-4">{m.role}</p>
+                                            <div class="flex flex-wrap gap-2 mb-6">
+                                                {m.tags.map(t => <span key={t} class="px-3 py-1 bg-secondary-container rounded-full text-[10px] font-bold">{t}</span>)}
+                                            </div>
+                                            <Link to="/profile" class="w-full py-3 rounded-xl border border-outline-variant font-bold hover:bg-on-surface hover:text-surface transition-colors inline-block text-center">Book Now</Link>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const MixologistsPage = () => (
+            <div class="bg-surface">
+                <Navbar />
+                <main class="pt-32 pb-24 px-8 max-w-screen-2xl mx-auto">
+                    <header class="mb-16">
+                        <span class="label-md text-[0.75rem] tracking-widest uppercase font-bold text-primary mb-4 block">World-Class Talent</span>
+                        <h1 class="text-6xl md:text-7xl font-headline font-bold tracking-tighter mb-6 text-on-surface">Curated Mixologists</h1>
+                        <p class="text-lg text-on-surface-variant max-w-2xl font-body leading-relaxed">
+                            Discover the architects of liquid art. From avant-garde chemists to classic spirits masters, find the perfect artist for your next event.
+                        </p>
+                    </header>
+                    
+                    <section class="mb-12 sticky top-24 z-40">
+                        <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-center gap-4 shadow-xl shadow-zinc-200/50">
+                            <div class="relative flex-1 w-full">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+                                <input class="w-full pl-12 pr-4 py-3 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline/60 font-body" placeholder="Search by name, cocktail, or style..." type="text"/>
+                            </div>
+                            <div class="flex flex-wrap md:flex-nowrap items-center gap-3 w-full md:w-auto">
+                                <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low border border-outline-variant/10 cursor-pointer hover:bg-surface-container-high transition-colors group">
+                                    <span class="material-symbols-outlined text-[20px] text-outline group-hover:text-primary">location_on</span>
+                                    <span class="text-sm font-medium">New York, NY</span>
+                                    <span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+                                </div>
+                                <button class="bg-on-surface text-surface px-6 py-2 rounded-xl font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Apply Filters</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                        {[
+                            { name: "Julian Thorne", tag: "Master Mixologist", rate: "$150/hr", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCFJu36Iy14Oz5o3ifz5gVH0Osa6gip0RaogNJfwrq9wLV-m5IcNiv7fbvZl2vBNEEjEo4FnJFNXmdX445vLkNx-hSYIPweMvnZ19IvPj7SWpdHByFZgQpir4RCKRALUxwdRD8-Bm5JeUb2EQ3OHiq5K4eVEl9ZJdpvEmJ8VyJpXCmWAuuMJ6Pih4fp0W-ztGIrVaRz4uGSK_AVrz6bpnEFz3o7HIrgrfB9X7csrtmSmVieCi1Ht_RkDR39aZa2yUmGqnlppmb_ucM" },
+                            { name: "Elena Vance", tag: "Experimentalist", rate: "$220/hr", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCk3eElXE3H7_eatYFJiCqLh7vr45ob1qIKt85snVJAn5mqNSksHaE8Eibs9-bYCfz81E_gUaamNcyRM_lIzFTf-ipLGxnXLp3cjRChb1LHj7CSt5q6GsV_d6-kjpapoItZh_m5le9K_P_0ZOw50VzveC-FC_3-1Ih_VT6FV5BhIGBoPo9PJc-GpVqi6VUo1lI_M1tOYXfkhx1lM3iQBuK3u4CscImkretP2XSYAkmEEhgbSCnO9iL1LmRkdaC4APjLBAZk6_dD_RM" },
+                            { name: "Marcus Sterling", tag: "Classic Specialist", rate: "$120/hr", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAn6OwVX36d3Q4ep4FWoTIpVwbY1w7pk8la9mpG04-gXaZYXtZ2sp-O7CcaTXkss-MUGRhkuXojhATlzi8KOu_5BDWBnQW694p5SjyZD-STRX0qr59qWSTQT04WAoQc2tsEnmbplomM3IzjAIM4jP1PLsiGQgBWDVy7EYxzP2WKHwyCi0TummOqpoTzKEc8_oDyJ5O_yexLp69a8EzVmFkRYKo14LC5w73cinqKisrbGiQPQjgo_KedDinoA1eGCuTiQ-1R40LPB-w" },
+                            { name: "Luka Rossi", tag: "Showman", rate: "$180/hr", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDiNqN4_sDSAdbAnjP3Q3Kbc32b_ckvxV_DE75R3QpH8zClhE8HhD5zFVCOICu_RecYzeye15U-QyFGOhwXkosTV4neEZU8isP9F1-s8qCtyDsJ6_Tew__Ruadt_o4EDTllux9N7vVZ9SpoaskKXjez9jANGdL-oNjNu7Vav_Zgz9W3MhWsIDvKjTi69dbcOqKkTCJvIMDcb-yQpNi_wusR4KZ9NaQ48zzd6hr7bAwqKeqfvVa2yH9FLdXWH9TidMApKQiJdEnovPo" },
+                            { name: "Sienna Blake", tag: "Minimalist", rate: "$200/hr", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC4kRsP0IDvQwqjEHeG-2yanv7FVo62dE2EwIX96HeipLnqcxwUENqAqgZX3rK2iFAI2Fl4LiIqqKIpeevUPExB-2Ii8jhu59QJDlXRVmfM1nHfMpUB9Z9AbYzBfcqffZlbGXTqZz1pUQS7U8PKpVNk-MTo8mCtlTaW5CQVwIR4M5FUstQg5tmB2BiUQYydLJ9H0Y6VLhU6d-StyNIc0OUFdGkP4YE9jDCb99UPTaDez2q6JUv1OswB-Lphk6z98nhpl0RLL4qFoM4" },
+                            { name: "Thomas Hale", tag: "Ice Artisan", rate: "$140/hr", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBdG-1CWGXKVcFKosbVs7K9NpoqwNTf17sNCpWdaf0v0panjqhqCUdqf00urcTmvFTl3CXr3HIGQMB9C-3VY0sIt4p_FSUWpkRqWmyRNWPxf1HhNMhCzgP7zLZLlwfWn3bny-Te8hFeiTFgtjmV7Vn5avG-A5W3cdOWzRlXrffSHDGpVVAqNvaLYRZOIqGUpgJ98SxkL3pvxzXYX_DQuZrj6TcdrPLJE_LkpTd_3FD50x0dGt1A1eKVcAkUdL2RcIAV0tCFTT4dDck" }
+                        ].map((m, i) => (
+                            <div key={i} class="group relative bg-surface-container-lowest rounded-xl overflow-hidden hover:scale-[1.02] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] shadow-[0_20px_40px_rgba(153,71,0,0.04)]">
+                                <div class="aspect-[4/5] overflow-hidden relative">
+                                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src={m.img}/>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                                    <div class="absolute top-6 right-6">
+                                        <span class="bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[0.7rem] font-bold tracking-widest uppercase text-on-surface shadow-sm">{m.tag}</span>
+                                    </div>
+                                </div>
+                                <div class="p-8">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h3 class="text-2xl font-headline font-bold text-on-surface mb-1">{m.name}</h3>
+                                            <div class="flex items-center gap-1 text-primary">
+                                                <span class="material-symbols-outlined text-[18px]" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
+                                                <span class="text-sm font-bold text-on-surface">4.9</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="block text-[0.65rem] uppercase tracking-widest font-bold text-outline mb-1">Starting at</span>
+                                            <span class="text-xl font-bold text-primary font-headline">{m.rate}</span>
+                                        </div>
+                                    </div>
+                                    <Link to="/profile" class="w-full py-4 rounded-xl border border-outline-variant/30 font-bold uppercase tracking-widest text-[0.75rem] hover:bg-on-surface hover:text-surface transition-all duration-300 inline-block text-center">
+                                        View Profile
+                                    </Link>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const BookingPage = () => (
+            <div class="bg-surface">
+                <Navbar />
+                <main class="pt-32 pb-24 px-6 max-w-5xl mx-auto">
+                    <header class="mb-16 text-center">
+                        <h1 class="text-5xl font-headline font-bold tracking-tighter mb-12">Reserve Your Experience</h1>
+                        <div class="relative flex justify-between items-start max-w-3xl mx-auto">
+                            <div class="absolute top-5 left-0 w-full h-[2px] bg-surface-container-highest -z-10">
+                                <div class="active-step-line h-full w-1/4"></div>
+                            </div>
+                            {['Select Package', 'Date & Time', 'Details', 'Payment'].map((s, i) => (
+                                <div key={i} class="flex flex-col items-center gap-3">
+                                    <div class={`w-10 h-10 rounded-full ${i === 0 ? 'bg-primary-container text-white' : 'bg-surface-container-highest text-on-surface-variant'} flex items-center justify-center font-bold shadow-lg`}>{i + 1}</div>
+                                    <span class={`text-[0.75rem] font-bold tracking-widest uppercase ${i === 0 ? 'text-on-surface' : 'text-on-surface-variant'}`}>{s}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </header>
+
+                    <section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-24">
+                        <div class="md:col-span-7 group cursor-pointer">
+                            <div class="glass-card rounded-xl p-10 h-full border border-white/20 shadow-xl transition-all duration-500 hover:scale-[1.01] flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-8">
+                                        <span class="px-4 py-1.5 bg-primary-fixed text-on-primary-fixed rounded-full text-[0.7rem] font-bold tracking-widest uppercase">Signature</span>
+                                        <span class="text-3xl font-headline font-extrabold text-primary">$450</span>
+                                    </div>
+                                    <h3 class="text-3xl font-headline font-bold mb-4">The Editorial Soirée</h3>
+                                    <p class="text-on-surface-variant text-lg leading-relaxed mb-8">Four hours of dedicated high-end mixology featuring six bespoke menu creations for up to 12 guests.</p>
+                                </div>
+                                <div class="w-full h-[2px] bg-primary-container/20 group-hover:bg-primary-container transition-colors duration-500"></div>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 flex flex-col gap-6">
+                            <div class="glass-card rounded-xl p-8 border border-white/20 shadow-lg cursor-pointer hover:bg-white transition-colors">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="font-headline font-bold text-xl">Aperitivo Hour</h3>
+                                    <span class="font-bold text-primary">$250</span>
+                                </div>
+                                <span class="text-[0.75rem] font-bold tracking-widest uppercase text-primary flex items-center gap-2">Select Plan <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                            </div>
+                            <div class="glass-card rounded-xl p-8 border border-white/20 shadow-lg cursor-pointer hover:bg-white transition-colors">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="font-headline font-bold text-xl">Masterclass Private</h3>
+                                    <span class="font-bold text-primary">$600</span>
+                                </div>
+                                <span class="text-[0.75rem] font-bold tracking-widest uppercase text-primary flex items-center gap-2">Select Plan <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const ProfilePage = () => (
+            <div class="bg-surface">
+                <Navbar />
+                <main class="pt-24 pb-32">
+                    <section class="relative px-8 max-w-screen-2xl mx-auto h-[819px] min-h-[600px] mb-24">
+                        <div class="w-full h-full rounded-xl overflow-hidden relative">
+                            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyDXyv97NJP4Jyj1OHdH9ArzWeqczTnKQDuciEjepRLGN7A6Sd6PRuoVxwBOj249aTyrJAexLj5dAwQIDEPXA-B5FXFLzNCpJplVL_cPuU7VI9E452ezYkdXOUByU3Ww4Fng9tkPYUUDtb88N8pgQZEVWTpmwN-K32XQxjhZhYAGrPlJazh18avVYiahiG3x95YLMtRVBHhP8HizxsfVdLAjwFmkTgwAcnWRFWqFXaI3R1a7BBZsSOPSF9uPSSmcSnVKVtdJO-oGM"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                            <div class="absolute bottom-12 left-12 glass-card p-10 rounded-xl max-w-xl border border-white/10 shadow-2xl">
+                                <span class="text-[0.75rem] tracking-widest uppercase font-bold text-orange-500 mb-4 block font-label">Master Mixologist</span>
+                                <h1 class="text-5xl font-bold tracking-tighter font-headline mb-4 text-zinc-900 dark:text-white">Julian V. Sterling</h1>
+                                <div class="flex items-center gap-6 text-zinc-700 dark:text-zinc-200">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-orange-500" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
+                                        <span class="font-bold">4.98</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-orange-500">location_on</span>
+                                        <span class="font-medium">London / Paris</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="px-8 max-w-screen-2xl mx-auto mb-32 grid grid-cols-1 md:grid-cols-12 gap-16 items-start">
+                        <div class="md:col-span-4">
+                            <h2 class="text-3xl font-bold tracking-tighter font-headline mb-8">The Craft Philosophy</h2>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-[0.75rem] font-bold tracking-wider uppercase font-label">Bitters Specialist</span>
+                                <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-[0.75rem] font-bold tracking-wider uppercase font-label">Liquid Nitrogen</span>
+                            </div>
+                        </div>
+                        <div class="md:col-span-8">
+                            <p class="text-2xl leading-relaxed text-on-surface-variant font-light mb-8">With over twelve years at the helm of Michelin-starred beverage programs, Julian brings a chemical precision to the art of the cocktail.</p>
+                        </div>
+                    </section>
+                </main>
+                <div class="fixed bottom-0 left-0 w-full z-40 bg-white/80 dark:bg-black/80 backdrop-blur-2xl border-t border-white/10 py-6 px-8 shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
+                    <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="hidden md:flex items-center gap-6">
+                            <img class="w-12 h-12 rounded-full object-cover border-2 border-orange-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiNHpOOO0yfJrpdsA6VStl2JjvBshlS8Xf0Spjs3voBFCE4vtpO7P0CvL5Dlc4VlJla2Vct8e6CwAZN7tuloCuE0z6bb8Fhmfmc2bKNxxDdMeOMep9qeHIkf9T_hX0x2GcBa1dBEa3mB1uOU7ukn-s42jmM9_PDrbLku8lCKOCHASyi50omcrS4Xw7vQG1wiLvuVFk95ekDVUvlxf2j-iO_uzsZEu1oUubJVmZbRzPfQzCrMcfJLDw9JQH-hdJfLXIQeEpb_RFnHk"/>
+                            <div>
+                                <p class="font-bold text-lg font-headline">Julian V. Sterling</p>
+                                <p class="text-xs text-zinc-500 font-label tracking-widest uppercase">Next Available: Oct 12, 2024</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8 w-full md:w-auto">
+                            <div class="hidden sm:block">
+                                <p class="text-xs font-label uppercase tracking-widest text-zinc-500">Starting at</p>
+                                <p class="text-2xl font-bold text-zinc-900">$850.00</p>
+                            </div>
+                            <Link to="/booking" class="flex-grow md:flex-none primary-gradient bg-primary text-white px-12 py-4 rounded-full font-bold shadow-2xl hover:scale-[1.02] transition-transform active:scale-95 text-lg text-center">
+                                Book Now
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+                <Footer />
+            </div>
+        );
+
+        const AdminDashboard = () => (
+            <div class="bg-surface flex min-h-screen">
+                <aside class="w-72 bg-surface-container-low flex flex-col fixed h-full z-40">
+                    <div class="p-8"><Link to="/" class="text-xl font-bold tracking-tighter text-zinc-900">The Liquid Editorial</Link></div>
+                    <nav class="flex-1 px-4 space-y-2">
+                        <div class="px-4 py-2 text-[0.75rem] tracking-widest uppercase font-bold text-on-surface-variant/50">Management</div>
+                        <a href="#" class="sidebar-link-active bg-surface-container flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-primary font-semibold">
+                            <span class="material-symbols-outlined">dashboard</span><span>Dashboard</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all">
+                            <span class="material-symbols-outlined">group</span><span>User Directory</span>
+                        </a>
+                        <Link to="/vendor" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all">
+                            <span class="material-symbols-outlined">wine_bar</span><span>Vendor Portal</span>
+                        </Link>
+                    </nav>
+                </aside>
+                <main class="flex-1 ml-72 p-10">
+                    <header class="flex justify-between items-center mb-12">
+                        <h1 class="font-headline text-3xl font-bold tracking-tighter">System Overview</h1>
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+                            <button class="btn-primary-gradient text-on-primary px-6 py-2.5 rounded-full text-sm font-semibold">System Report</button>
+                        </div>
+                    </header>
+                    <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="glass-card p-8 rounded-xl"><div class="text-3xl font-headline font-bold">$142,850.00</div><div class="text-sm text-green-600">Total Revenue</div></div>
+                        <div class="glass-card p-8 rounded-xl"><div class="text-3xl font-headline font-bold">2,482</div><div class="text-sm text-green-600">User Growth</div></div>
+                        <div class="glass-card p-8 rounded-xl"><div class="text-3xl font-headline font-bold">842</div><div class="text-sm">Booking Volume</div></div>
+                    </section>
+                </main>
+            </div>
+        );
+
+        const VendorDashboard = () => (
+            <div class="bg-surface min-h-screen flex">
+                <aside class="fixed left-0 top-0 h-screen w-72 glass-card sidebar-blur z-50 flex flex-col p-8">
+                    <div class="mb-12"><Link to="/" class="text-xl font-bold tracking-tighter text-zinc-900">The Liquid Editorial</Link></div>
+                    <nav class="flex-1 space-y-2">
+                        <a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-semibold" href="#"><span class="material-symbols-outlined">dashboard</span>Overview</a>
+                        <Link to="/profile-setup" class="flex items-center gap-4 px-4 py-3 rounded-xl text-zinc-600 hover:bg-surface-container-high" href="#"><span class="material-symbols-outlined">edit_note</span>Profile Setup</Link>
+                        <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-zinc-600 hover:bg-surface-container-high" href="#"><span class="material-symbols-outlined">calendar_month</span>Schedule</a>
+                    </nav>
+                </aside>
+                <main class="flex-1 ml-72 p-12">
+                    <header class="flex justify-between items-end mb-12">
+                        <h1 class="text-4xl font-headline font-bold tracking-tighter">Welcome back, Julian.</h1>
+                        <button class="btn-primary-gradient text-on-primary px-6 py-3 rounded-xl font-semibold shadow-lg">Go Online</button>
+                    </header>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-8">
+                            <div class="bg-surface-container-low p-10 rounded-xl">
+                                <h2 class="text-xl font-headline font-bold mb-8">Earnings Growth</h2>
+                                <div class="h-64 w-full flex items-end gap-3 px-2">
+                                    {[40, 65, 55, 85, 75, 95].map((h, i) => <div key={i} style={{height: `${h}%`}} class="flex-1 bg-primary/20 rounded-t-lg hover:bg-primary-container transition-all"></div>)}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-950 p-8 rounded-xl text-white">
+                            <h2 class="text-xl font-headline font-bold mb-2">Editor's Status</h2>
+                            <p class="text-zinc-400 text-sm mb-6">Platinum Tier Reached</p>
+                            <div class="w-full bg-zinc-800 h-2 rounded-full mb-2"><div class="bg-primary-container h-full w-[88%] rounded-full shadow-[0_0_15px_rgba(255,122,0,0.5)]"></div></div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        );
+
+        const PackagesPage = () => (
+            <div class="bg-surface">
+                <Navbar />
+                <main class="pt-32">
+                    <section class="px-8 max-w-screen-2xl mx-auto mb-24 text-center">
+                        <h1 class="text-6xl md:text-8xl font-bold font-headline tracking-tighter leading-none mb-8">Choose Your <span class="text-gradient">Experience</span></h1>
+                    </section>
+                    <section class="px-8 max-w-screen-2xl mx-auto mb-32 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {['Classic', 'Premium', 'Luxury'].map((p, i) => (
+                            <div key={i} class={`glass-card p-10 rounded-xl flex flex-col hover:shadow-2xl transition-all duration-500 ${i === 1 ? 'scale-105 border-primary/20 z-10' : ''}`}>
+                                {i === 1 && <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-6 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Most Popular</div>}
+                                <h3 class="text-4xl font-headline font-bold mb-2">{p}</h3>
+                                <ul class="space-y-6 mb-12 flex-grow">
+                                    <li class="flex items-start gap-4"><span class="material-symbols-outlined text-primary">schedule</span><span>{i === 0 ? '4' : i === 1 ? '6' : 'Unlimited'} Hours</span></li>
+                                    <li class="flex items-start gap-4"><span class="material-symbols-outlined text-primary">person</span><span>{i + 1} Mixologist(s)</span></li>
+                                </ul>
+                                <button class="w-full py-4 rounded-xl btn-primary-gradient text-on-primary font-bold">Select {p}</button>
+                            </div>
+                        ))}
+                    </section>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const OnboardingPage = () => (
+            <div class="bg-surface">
+                <Navbar />
+                <main class="pt-24 pb-32">
+                    <section class="relative px-8 py-24 flex flex-col items-center">
+                        <h1 class="text-5xl font-headline font-bold mb-8 text-center">Elevate Your Career with <br/><span class="text-gradient">The Liquid Editorial</span></h1>
+                        <form class="w-full max-w-3xl glass-card p-12 rounded-xl mt-12 space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div><label class="block text-xs font-bold uppercase tracking-widest mb-2">Full Name</label><input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary-container focus:ring-0 py-3" type="text" placeholder="Julian Vigne"/></div>
+                                <div><label class="block text-xs font-bold uppercase tracking-widest mb-2">Experience</label><select class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 py-3"><option>Professional (5+ Years)</option></select></div>
+                            </div>
+                            <button class="btn-primary-gradient text-on-primary w-full py-5 rounded-xl font-bold text-lg">Submit Application</button>
+                        </form>
+                    </section>
+                </main>
+                <Footer />
+            </div>
+        );
+
+        const ProfileSetup = () => (
+            <div class="bg-surface flex min-h-screen">
+                <aside class="h-screen w-64 fixed left-0 top-0 bg-stone-50 flex flex-col py-8 px-4 z-40">
+                    <div class="mb-12 px-4"><h2 class="font-headline font-extrabold tracking-tighter text-2xl">The Liquid Editorial</h2></div>
+                    <nav class="flex-1 space-y-2">
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 text-orange-600 border-r-4 border-orange-500 bg-orange-50/50"><span class="material-symbols-outlined">edit_note</span>Profile Setup</a>
+                    </nav>
+                </aside>
+                <main class="ml-64 p-12 w-full">
+                    <h1 class="font-headline text-5xl font-extrabold mb-12">Curate Your Identity.</h1>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                        <div class="col-span-12 lg:col-span-7 space-y-12">
+                            <section class="bg-surface-container-lowest p-10 rounded-xl shadow-sm">
+                                <h2 class="text-2xl font-bold mb-8">Basic Info</h2>
+                                <div class="space-y-6">
+                                    <input class="w-full border-0 border-b border-outline-variant focus:ring-0 py-3 text-xl" value="Julian V. Moretti"/>
+                                    <textarea class="w-full border-0 border-b border-outline-variant focus:ring-0 py-3" rows="4">Award-winning mixologist specialized in botanical infusions.</textarea>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="col-span-12 lg:col-span-5">
+                            <div class="glass-card rounded-[3rem] overflow-hidden shadow-2xl p-8">
+                                <h3 class="font-headline font-bold text-lg mb-6">Live Preview</h3>
+                                <div class="aspect-video bg-zinc-200 rounded-xl mb-4"></div>
+                                <h4 class="text-2xl font-bold">Julian V. Moretti</h4>
+                                <button class="w-full btn-primary-gradient text-on-primary py-4 rounded-full mt-8 font-bold">Book Experience</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        );
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/mixologists" element={<MixologistsPage />} />
+                        <Route path="/packages" element={<PackagesPage />} />
+                        <Route path="/onboarding" element={<OnboardingPage />} />
+                        <Route path="/profile" element={<ProfilePage />} />
+                        <Route path="/booking" element={<BookingPage />} />
+                        <Route path="/vendor" element={<VendorDashboard />} />
+                        <Route path="/admin" element={<AdminDashboard />} />
+                        <Route path="/profile-setup" element={<ProfileSetup />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
