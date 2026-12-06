@@ -33,6 +33,10 @@ The current front-end is a responsive, single-page HTML/CSS/JavaScript prototype
 
 Open `index.html` in a modern web browser. The page uses Google Fonts; the core interface does not require a build step.
 
+## Documentation
+
+Project planning, research, requirements, architecture, design and quality documents are maintained in the [`docs/`](docs/README.md) directory. Start with the [documentation index](docs/README.md).
+
 ## Project direction
 
 The next development stage should validate the target users and behaviour-change problem, define measurable behaviour outcomes, and then implement location-aware crossing discovery using reliable, verified crossing data.
